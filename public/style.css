@@ -16,6 +16,8 @@ h1,h2,h3{letter-spacing:-.035em;line-height:1.07;font-weight:800;text-wrap:balan
 h1,h2{font-size:clamp(35px,5.1vw,76px)}
 .hero h1{font-size:min(4.15vw,68px)}
 .hero p{max-width:39ch}
+.hero .matter-note{max-width:46ch;border-inline-start:3px solid var(--iot-leaf);padding-inline-start:1em;font-size:max(15px,.86em);line-height:1.45}
+.matter-note strong{display:block;color:#09675b;font-weight:750;margin-bottom:.18em}
 .hero p:first-of-type{font-weight:680;max-width:26ch;font-size:1.27em;letter-spacing:-.02em;line-height:1.28}
 .button{display:inline-flex;gap:1.5em;padding:.6em 1.25em;background:var(--ink);border-radius:3em;font-weight:700;color:white;margin-top:.6em}
 .button span{color:var(--iot-amber);font-size:1.3em}
