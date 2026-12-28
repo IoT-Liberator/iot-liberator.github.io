@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="x-dns-prefetch-control" content="off">
+<title>Inside SweeperSim · IoT Liberator</title><link rel="icon" href="brand/favicon-32.png">
+<link rel="stylesheet" href="brand/fonts.css"><link rel="stylesheet" href="brand/tokens.css">
+<link rel="stylesheet" href="style.css"><script defer src="lab.js"></script></head>
+<body id="top"><a class="skip" href="#content">Skip to content</a>
+<header><a class="brand" href="index.html"><img width="194" src="brand/wordmark-color-on-light.svg" alt="IoT Liberator"></a>
+<nav><a href="index.html#devices">Devices</a><a href="app.html">The app</a><a href="sweepersim.html">SweeperSim</a><a href="developers.html">Developers</a><a href="community.html">Community</a></nav></header>
+<main id="content"><section id="engineering"><h1>Inside SweeperSim</h1>
+<p>How do you test a robot before it touches your floor? Give its firmware a simulated house. SweeperSim is a developer test bench. It can’t control your vacuum.</p>
+<p class="note">Based on the 0.2.0 source unless marked otherwise. All scenes are illustrations, not measurements.</p>
+<article data-scene="sill">
+<div><h2>A bump below the beam.</h2>
+<p>The K10+ can roll up to a low threshold without seeing it in the scan. Watch the small front wheel climb first. The body tips back and the LiDAR tips with it.</p>
+<p>The bright lines trace the scan plane from the side. When the drive wheels catch up, the plane levels out. A joint between tiles can tip it again.</p></div>
+<figure>
+<svg viewBox="0 0 600 330" role="img" aria-label="Side cutaway of a K10+ climbing a shallow ramp. The front beam rises while the rear beam drops.">
+<defs>
+<linearGradient id="shell-side"><stop stop-color="#b39aaf"/><stop offset=".13" stop-color="#e3d4d3"/><stop offset=".47" stop-color="#fff8ec"/><stop offset=".77" stop-color="#fff"/><stop offset="1" stop-color="#ddc9cc"/></linearGradient>
+<linearGradient id="sill-fill" x2="0" y2="1"><stop stop-color="#ffb347"/><stop offset="1" stop-color="#ff6b3d"/></linearGradient>
+<pattern id="grid-k" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#7a2450" stroke-width="1"/></pattern>
+</defs>
+<rect width="600" height="262" fill="url(#grid-k)" opacity=".55"/>
+<path d="M28 66V262M572 66V262" stroke="#7a2450" stroke-width="8" stroke-linecap="round"/>
+<path d="M28 162H572" stroke="#ffe9a8" stroke-dasharray="4 7" opacity=".55"/>
+<g id="floor">
+<path fill="url(#sill-fill)" d="M-400 262H305L365 245H460L520 262H614L626 268L638 262H1220V312H-400Z"/>
+<path fill="none" stroke="#ffe9a8" stroke-width="4" d="M-400 262H305L365 245H460L520 262H614L626 268L638 262H1220"/>
+<path stroke="#7a2450" stroke-width="3" opacity=".44" d="M70 264V312M305 264V312M520 264V312M626 269V312M880 264V312"/>
+</g>
+<g id="k-body" transform="translate(280 256) rotate(-7)">
+<path d="M-125-30H127L115-18H-107Z" fill="#7a2450"/>
+<path d="M89-26V-11" stroke="#e3d4d3" stroke-width="13"/>
+<path d="M-150-70Q-150-86-133-86H133Q150-86 150-70V-35Q150-24 139-24H-136Q-150-24-150-40Z" fill="url(#shell-side)"/>
+<path d="M-141-82H144M-139-31H138" stroke="#fff" stroke-width="2"/>
+<path d="M48-84V-25M-148-69H-107" stroke="#b39aaf" stroke-width="2"/>
+<path d="M108-78H150V-52H108Q102-52 102-58V-72Q102-78 108-78Z" fill="#2a1140"/>
+<path d="M112-72H148" stroke="#7a2450" stroke-width="5"/>
+<path d="M-132-59H-94M-132-53H-94M-132-47H-94" stroke="#7a2450" opacity=".67" stroke-linecap="round" stroke-width="3"/>
+<path d="M72-87H87M96-87H106" stroke="#fff" stroke-linecap="round" stroke-width="4"/>
+<rect x="-43" y="-99" width="86" height="15" rx="5" fill="#7a2450" opacity=".25"/>
+<rect x="-41" y="-104" width="82" height="18" rx="4" fill="#2a1140"/>
+<rect x="-30" y="-102" width="59" height="16" fill="#7a2450"/>
+<path d="M-42-103Q-42-111-34-111H34Q42-111 42-103Z" fill="url(#shell-side)"/>
+<path d="M-42-103H42" stroke="#ff6b3d" stroke-width="3"/>
+<path d="M-42-24V-66Q-42-82-24-82H24Q42-82 42-66V-24" fill="#7a2450"/>
+<path id="spring" d="M0-81L-11-78 11-75-11-72 11-69 0-66" stroke="#ffe9a8" fill="none" stroke-width="3"/>
+</g>
+<g id="wheel" transform="translate(280 227)">
+<circle r="34" fill="#2a1140" stroke="#2a1140" stroke-width="4" stroke-dasharray="5 3"/>
+<circle r="25" fill="#7a2450" stroke="#e3d4d3" stroke-width="3"/>
+<path d="M-19 0H19M0-19V19" stroke="#ffb347" stroke-width="5" stroke-linecap="round"/>
+<circle r="8" fill="#fff8ec"/>
+</g>
+<g id="caster" transform="translate(369 232)"><circle r="13" fill="#2a1140"/><circle r="6" fill="#e3d4d3"/><path d="M1 0H9" stroke="#ff6b3d" stroke-width="3"/></g>
+<g id="scan" transform="translate(268 158) rotate(-7)">
+<path d="M-400 0H-38M38 0H400" stroke="#ff6b3d" stroke-width="11" opacity=".23"/>
+<path d="M-400 0H-38M38 0H400" stroke="#ff6b3d" stroke-width="4"/>
+<path d="M-400 0H-38M38 0H400" stroke="#ffe9a8" stroke-width="1.5"/>
+</g>
+<g fill="#ffe9a8" stroke="#ff6b3d" stroke-width="3"><circle id="spot-left" cx="28" cy="188" r="6"/><circle id="spot-right" cx="572" cy="121" r="6"/></g>
+</svg>
+<figcaption>K10+ · side view with exaggerated tilt</figcaption>
+<button type="button" hidden>Replay crossing</button>
+</figure>
+</article>
+
+<article data-scene="grip">
+<div><h2>Where grip changes.</h2><p>A wheel can spin while the robot barely moves. The simulator can assign different friction to floor regions. It can also model soft objects that yield under contact.</p><p>Compare the distances covered in the same number of turns. The lower wheel slips.</p></div>
+<figure><svg viewBox="0 0 500 320" role="img" aria-label="Two wheels rotate together. The lower wheel slips and travels a shorter distance.">
+<rect width="500" height="320" fill="url(#grid-k)" opacity=".5"/>
+<path d="M26 139H475" stroke="#ffb347" stroke-width="12"/><path d="M26 284H475" stroke="#ff6b3d" stroke-dasharray="6 5" stroke-width="12"/>
+<g id="grip" transform="translate(290 88)"><circle r="45" fill="#2a1140" stroke="#fff8ec" stroke-width="4" stroke-dasharray="7 3"/><circle r="35" fill="#7a2450"/><path d="M0 0V-34" stroke="#ffb347" stroke-width="9"/><circle r="10" fill="#fff8ec"/></g>
+<use id="slip" href="#grip" transform="translate(-120 145)"/></svg>
+<figcaption>Firm grip above · slip below</figcaption><button type="button" hidden>Compare wheels</button></figure>
+</article>
+
+<article data-scene="glass">
+<div><h2>What does glass look like to a laser?</h2><p>In 0.2.0, glass behaves like a wall. This K10+ concept from the development branch explores a different model. A beam spreads in the scan plane. At a marked pane, light can pass through or reflect.</p><p>The model was fitted to one scanner and pane. Watch the reflected path as the pane moves away.</p></div>
+<figure><svg viewBox="0 0 500 320" role="img" aria-label="Plan view of a spreading beam, with paths through and reflected from a pane">
+<rect width="500" height="320" fill="url(#grid-k)" opacity=".5"/>
+<path d="M37 249L460 26V93Z" fill="#ffb347" opacity=".27"/>
+<path d="M37 249L460 59" stroke="#ffb347" stroke-width="4"/>
+<path id="reflection" d="M256 151L37 53" stroke="#ff6b3d" stroke-dasharray="9 6" stroke-width="4"/>
+<path id="glass" d="M256 19V296" stroke="#fff8ec" stroke-width="12" opacity=".69"/>
+<circle cx="37" cy="249" r="28" fill="#fff8ec"/><circle cx="37" cy="249" r="18" fill="#ff6b3d"/></svg>
+<figcaption>Internal concept · synthetic reflection (dashed)</figcaption><button type="button" hidden>Move the pane</button></figure>
+</article>
+
+<article data-scene="contact">
+<div><h2>Pause at contact.</h2><p>Watch the gap behind the front bumper. The shell stops against the wall while the chassis moves a little farther, compressing the springs and tripping a switch.</p><p>The switch tells firmware about contact. The simulator knows the robot’s position separately. The K10+ stock firmware map is unavailable here.</p></div>
+<figure><svg viewBox="0 0 600 340" role="img" aria-label="K10+ seen from above. Its curved bumper slides inward against the wall and the contact indicator lights up.">
+<defs>
+<radialGradient id="top-shell" cx=".35" cy=".2" r=".9"><stop stop-color="#fff"/><stop offset=".7" stop-color="#fff8ec"/><stop offset="1" stop-color="#e3d4d3"/></radialGradient>
+<linearGradient id="shell-rim" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".6" stop-color="#e3d4d3"/><stop offset="1" stop-color="#af92a2"/></linearGradient>
+</defs>
+<rect width="600" height="340" fill="url(#grid-k)" opacity=".55"/>
+<path d="M473 30V310H519V30Z" fill="#7a2450"/><path d="M473 30V310" stroke="#ffb347" stroke-width="10"/>
+<g id="bot" transform="translate(341 170)">
+<path d="M44 97L78 148L91 138L54 96Z" fill="#e3d4d3"/>
+<path d="M0-124A124 124 0 0 0 0 124Q215 0 0-124" fill="url(#shell-rim)"/>
+<path d="M0-118A118 118 0 0 0 0 118Q205 0 0-118" fill="url(#top-shell)" stroke="#bfa9b3" stroke-width="2"/>
+<path d="M10-117Q212 0 10 117Q160 0 10-117" fill="#7a2450"/>
+<g id="pins" stroke="#ff6b3d" stroke-linejoin="round" stroke-width="4" fill="none" transform="translate(69 0) scale(.47 1)">
+<path d="M0-60H5L10-69L15-51L20-69L25-51L30-60H45M0 60H5L10 51L15 69L20 51L25 69L30 60H45"/>
+</g>
+<circle cx="5" cy="5" r="44" fill="#7a2450" opacity=".18"/>
+<circle r="42" fill="url(#shell-rim)"/><circle cy="-3" r="38" fill="url(#top-shell)" stroke="#e3d4d3" stroke-width="2"/>
+<g fill="#e3d4d3" stroke="#af92a2" stroke-width="1"><circle cx="-64" r="9"/><circle cx="-88" r="11"/></g>
+<path d="M-94 3A7 7 0 1 1-82 3M-88 7V0M-69 4V-3H-59V4L-64 8Z" stroke="#7a2450" stroke-width="2" fill="none"/>
+<g id="bumper" transform="translate(-18 0)">
+<path d="M0-123C185-123 185 123 0 123" stroke="#2a1140" stroke-width="18" fill="none"/>
+<path d="M0-123C185-123 185 123 0 123" stroke="url(#shell-rim)" stroke-width="14" fill="none"/>
+<path d="M116-68Q162 0 116 68" stroke="#7a2450" stroke-width="10" fill="none"/>
+<path id="contact-light" d="M122-55Q156 0 122 55" stroke="#ff6b3d" stroke-linecap="round" stroke-width="6" fill="none"/>
+</g>
+</g>
+<g id="hit" fill="none" stroke="#ffe9a8" stroke-linecap="round" stroke-width="5"><path d="M488 170H531M488 152L517 132M488 188L517 208"/></g>
+</svg>
+<figcaption>K10+ · bumper travel enlarged for clarity</figcaption><button type="button" hidden>Replay contact</button></figure>
+</article>
+
+<h2>Can your firmware feel that bump?</h2>
+<p>With SweeperSim’s Model Context Protocol (MCP) server, your coding agent can pause at first contact, inspect the robot’s response and replay the same inputs after a code change.</p>
+<p><a href="developers.html#mcp">Try the bumper test with MCP</a></p>
+<h2>Built your own open firmware?</h2>
+<p>Keep every factory feature and make the manufacturer’s app and cloud optional. Add Matter if the standard covers your device type. For features outside the public clusters, use our <a href="developers.html#clusters">shared Matter extensions</a>.</p>
+<p>Ship only compatible open-source components and provide OTA installation, a downloadable backup and a way to restore the original firmware.</p>
+<p>Under contract, you receive 100% of net revenue from activations of your firmware, subject to the tax and withholding conditions. <a href="developers.html#authors">See the terms and introduce your firmware</a></p>
+<h2>Next up, SweeperMagic</h2><p>Our work on open vacuum and mop firmware starts with Rust in simulation.</p><a href="developers.html">Explore the developer guide</a></section></main>
+<footer><a href="index.html">IoT Liberator</a><a href="community.html">Charter</a><a href="transparency.html">Transparency</a><a href="privacy.html">Privacy</a></footer>
+</body></html>
