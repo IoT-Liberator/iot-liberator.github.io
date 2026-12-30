@@ -247,3 +247,34 @@ footer a:hover,#engineering a:hover,.comparison a:hover,.tour .step a:not(.next,
 .developers li{margin-block:1em}
 .developers code{overflow-wrap:anywhere}
 @media(max-width:480px){#author-calc:not([hidden]){grid-template-columns:1fr}}
+
+/* Project accounts and milestones */
+.totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:1em;margin-block:2em 1em}
+.totals div{border-top:4px solid var(--iot-leaf);padding-top:.75em}
+.totals div:nth-child(2){border-color:var(--iot-ember)}
+.totals div:last-child{border-color:var(--iot-plum)}
+.totals span,.ledger h3,.jump{font-size:.92em;font-weight:700}
+.totals strong{display:block;font-size:clamp(18px,1.52vw,22px);margin-top:.25em;letter-spacing:-.03em}
+.jump{justify-content:start;gap:.8em 1.4em}
+.jump a{color:#09675b}
+.ledger{--mark:var(--iot-leaf);margin-top:3em;border-inline-start:5px solid var(--mark);padding-inline-start:clamp(14px,3vw,40px);max-width:910px;scroll-margin-top:2em}
+.ledger.robots{--mark:var(--iot-ember)}
+.ledger.shared{--mark:var(--iot-plum)}
+.ledger h2{max-width:22ch}
+.ledger h3,#engineering .ledger h3{margin:2em 0 .45em;font-size:1.13em;line-height:1.35;color:inherit;letter-spacing:-.015em}
+.milestones{list-style:none;padding:0;margin:0}
+.milestones li{display:grid;grid-template-columns:1.25em 1fr auto;gap:.75em;padding:.75em 0;align-items:baseline;border-bottom:1px solid color-mix(in srgb,currentColor 18%,transparent)}
+.milestones li:before{content:"";box-sizing:border-box;align-self:start;margin-top:.17em;width:1.16em;height:1.16em;border:2px solid currentColor;border-radius:50%;opacity:.6}
+.achieved li:before{content:"✓";opacity:1;text-align:center;border:0;background:var(--iot-fresh);color:#09675b;line-height:1.16;font-weight:bold}
+.milestones b,.receipts dd{font:600 .9em/1.5 var(--iot-font-mono);white-space:nowrap}
+.effort{margin-bottom:0}
+.ledger .note{margin-top:.5em}
+.receipts{display:grid;grid-template-columns:1fr auto;gap:.75em}
+.receipts dd{margin:0}
+@media(max-width:600px){
+.milestones li{grid-template-columns:1.2em 1fr;gap:.25em .5em}
+.milestones b{grid-column:2}
+.milestones b:empty{display:none}
+.receipts{grid-template-columns:1fr;gap:0}
+.receipts dd{margin-bottom:.8em}
+}
